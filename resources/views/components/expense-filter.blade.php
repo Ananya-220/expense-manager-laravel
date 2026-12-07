@@ -2,15 +2,15 @@
 
     <form action="#" method="GET" class="d-flex align-items-center gap-2">
 
-        <select name="category" class="form-select" style="width:170px;">
+        <select name="category" class="form-select" style="width:160px;">
             <option>All Categories</option>
             <option>Food</option>
             <option>Travel</option>
             <option>Shopping</option>
         </select>
 
-        <select name="payment" class="form-select" style="width:180px;">
-            <option>All Pay Modes</option>
+        <select name="payment" class="form-select" style="width:190px;">
+            <option>All Payment Modes</option>
             <option>Cash</option>
             <option>UPI</option>
             <option>Card</option>
