@@ -16,7 +16,7 @@
             <option>Card</option>
         </select>
 
-        <select name="month" class="form-select" style="width:170px;">
+        <select name="month" class="form-select" style="width:150px;">
             <option>Select Month</option>
 
             @for ($i = 1; $i <= 12; $i++)
