@@ -46,7 +46,7 @@
                     <label for="category">Select Category</label>
                     <select class="form-select" id="category" name="category">
                         <option value="">Select Category</option>
-                        <option value=""></option>
+                        <option value="travelling">Travelling</option>
                     </select>
                 </div>
                 <div class="form-group">
