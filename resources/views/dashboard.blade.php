@@ -82,7 +82,7 @@
                             <td>1</td>
 
                             <td>
-                                <a href="expense.php?payment=upi&month=1">
+                                <a href="#">
                                     UPI
                                 </a>
                             </td>

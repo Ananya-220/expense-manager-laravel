@@ -100,7 +100,7 @@
 
                     @guest
 
-                        <a href="{{ route('register') }}" class="btn btn-primary btn-lg mr-3">
+                        <a href="{{ route('login') }}" class="btn btn-primary btn-lg mr-3">
 
                             Get Started
 

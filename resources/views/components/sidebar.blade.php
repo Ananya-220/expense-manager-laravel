@@ -29,7 +29,7 @@
 
             <!-- Nav Item - Charts -->
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('category') }}">
+                <a class="nav-link" href="{{ route('category.index') }}">
                     <i class="fas fa-fw fa-chart-area"></i>
                     <span style="font-size: large;">Category</span></a>
             </li>
@@ -39,7 +39,7 @@
 
             <!-- Nav Item - Tables -->
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('expense') }}">
+                <a class="nav-link" href="{{ route('expense.index') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span style="font-size: large;">Expense</span></a>
             </li>
@@ -49,7 +49,7 @@
 
 
             <li class="nav-item">
-                <a class="nav-link" href="profile_page.php">
+                <a class="nav-link" href="{{ route('profile') }}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                         class="bi bi-person-circle fas fa-fw fa-table" viewBox="0 0 16 16">
                         <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
@@ -85,7 +85,7 @@
                         <li class="nav-item d-flex align-items-center">
                             <form action="{{ route('logout') }}" method="POST" class="m-0">
                                 @csrf
-                                <button type="submit" class="btn btn-danger btn-sm d-flex align-items-center">
+                                <button type="submit" class="btn btn-danger btn-md d-flex align-items-center">
                                     <i class="fas fa-sign-out-alt me-1 mr-1"></i>
                                     Logout
                                 </button>

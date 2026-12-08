@@ -1,8 +1,8 @@
 <?php
 
-use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\ExpensesController;
 use App\Http\Controllers\RegisteredUserController;
 use App\Http\Controllers\SessionsController;
 use Illuminate\Support\Facades\Route;
@@ -24,10 +24,14 @@ Route::post('/login', [SessionsController::class, 'store'])->middleware('guest')
 Route::get('/dashboard' , [DashboardController::class , 'dashboard'])->name('dashboard')->middleware('auth');
 
 // Category Page
-Route::get('/category' , [CategoryController::class , 'category'])->name('category')->middleware('auth');
+Route::resource('category' , CategoriesController::class)->middleware('auth');
 
 // Expense Page
-Route::get('/expense' , [ExpenseController::class , 'expense'])->name('expense')->middleware('auth');
+Route::resource('expense' , ExpensesController::class)->middleware('auth');
+
+// Profile Page
+Route::get('/profile' , [SessionsController::class , 'show'])->name('profile')->middleware('auth');
+Route::post('/profile' , [SessionsController::class , 'update'])->name('profile.update')->middleware('auth');
 
 // Logout
 Route::post('/logout', [DashboardController::class, 'destroy'])->name('logout')->middleware('auth');

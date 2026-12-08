@@ -2,15 +2,15 @@
 
 @if ($text == 'Active')
 
-    <span class="badge rounded-pill text-bg-success">
+    <span class="badge rounded-pill p-2 text-bg-success">
 
         {{ $text }}
 
     </span>
 
-@elseif ($text == 'Active')
+@elseif ($text == 'Inactive')
 
-    <span class="badge rounded-pill text-bg-danger">
+    <span class="badge rounded-pill p-2 text-bg-danger">
 
         {{ $text }}
 
