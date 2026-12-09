@@ -18,9 +18,9 @@
             <hr class="sidebar-divider">
 
             <!-- Nav Item - Dashboard -->
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('dashboard') }}">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <i class="fas fa-chart-pie"></i>
                     <span style="font-size: large;">Dashboard</span></a>
             </li>
 
@@ -28,9 +28,9 @@
             <hr class="sidebar-divider">
 
             <!-- Nav Item - Charts -->
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('category.*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('category.index') }}">
-                    <i class="fas fa-fw fa-chart-area"></i>
+                    <i class="fas fa-tags"></i>
                     <span style="font-size: large;">Category</span></a>
             </li>
 
@@ -38,9 +38,9 @@
             <hr class="sidebar-divider">
 
             <!-- Nav Item - Tables -->
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('expense.*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('expense.index') }}">
-                    <i class="fas fa-fw fa-table"></i>
+                    <i class="fas fa-wallet"></i>
                     <span style="font-size: large;">Expense</span></a>
             </li>
 
@@ -48,14 +48,9 @@
             <hr class="sidebar-divider d-none d-md-block">
 
 
-            <li class="nav-item">
+            <li class="nav-item {{ request()->routeIs('profile') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('profile') }}">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                        class="bi bi-person-circle fas fa-fw fa-table" viewBox="0 0 16 16">
-                        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
-                        <path fill-rule="evenodd"
-                            d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" />
-                    </svg>
+                    <i class="fas fa-user-circle"></i>
                     <span style="font-size: large;">Profile</span></a>
             </li>
 

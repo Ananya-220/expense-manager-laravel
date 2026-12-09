@@ -44,7 +44,7 @@
                     @auth
 
                         <li class="nav-item ml-2">
-                            <a href="{{ route('dashboard') }}" class="btn btn-outline-success">Dashboard</a>
+                            <a href="{{ route('dashboard') }}" class="btn btn-success btn-lg"><i class="fas fa-chart-pie"></i>   Dashboard</a>
                         </li>
 
                     @endauth
@@ -112,8 +112,7 @@
 
                         <a href="{{ route('dashboard') }}" class="btn btn-success btn-lg mr-3">
 
-                            Go to Dashboard ->
-
+                            <i class="fas fa-chart-pie"></i>   Go to Dashboard
                         </a>
 
                     @endauth
@@ -169,7 +168,7 @@
                 </h2>
 
                 <p class="text-muted">
-                    A simple, secure and powerful expense tracker built using PHP OOP.
+                    A simple, secure and powerful expense tracker built using LARAVEL.
                 </p>
 
             </div>
@@ -249,7 +248,7 @@
                         <h4>Secure Login</h4>
 
                         <p>
-                            Protected authentication using sessions.
+                            Protected authentication using AUTH and MIDDLEWARE.
                         </p>
 
                     </div>
