@@ -1,26 +1,41 @@
+@props(['categories'])
+
 <div class="d-flex justify-content-end mb-3">
 
-    <form action="#" method="GET" class="d-flex align-items-center gap-2">
+    <form action="{{ route('expense.index') }}" method="GET" class="d-flex align-items-center gap-2">
 
-        <select name="category" class="form-select" style="width:160px;">
-            <option>All Categories</option>
-            <option>Food</option>
-            <option>Travel</option>
-            <option>Shopping</option>
+        <select class="form-select" name="category_id" style="width:160px;">
+            <option value="">All Categories</option>
+
+            @foreach ($categories as $category)
+                <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
+                    {{ $category->name }}
+                </option>
+            @endforeach
         </select>
 
-        <select name="payment" class="form-select" style="width:190px;">
-            <option>All Payment Modes</option>
-            <option>Cash</option>
-            <option>UPI</option>
-            <option>Card</option>
+        <select name="payment_mode" class="form-select" style="width:190px;">
+            <option value="">All Payment Modes</option>
+
+            <option value="Cash" {{ request('payment_mode') == 'Cash' ? 'selected' : '' }}>
+                Cash
+            </option>
+
+            <option value="UPI" {{ request('payment_mode') == 'UPI' ? 'selected' : '' }}>
+                UPI
+            </option>
+
+            <option value="Card" {{ request('payment_mode') == 'Card' ? 'selected' : '' }}>
+                Card
+            </option>
+
         </select>
 
         <select name="month" class="form-select" style="width:150px;">
-            <option>Select Month</option>
-
             @for ($i = 1; $i <= 12; $i++)
-                <option>{{ date('F', mktime(0, 0, 0, $i, 1)) }}</option>
+                <option value="{{ $i }}" {{ request('month', now()->month) == $i ? 'selected' : '' }}>
+                    {{ date('F', mktime(0, 0, 0, $i, 1)) }}
+                </option>
             @endfor
         </select>
 
@@ -28,7 +43,7 @@
             Apply Filter
         </x-button>
 
-        <a href="#" class="btn btn-secondary">
+        <a href="{{ route('expense.index') }}" class="btn btn-secondary">
             Reset
         </a>
 

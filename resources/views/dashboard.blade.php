@@ -2,9 +2,9 @@
 
     <div class="row">
 
-        <x-stat-card title="Today's Expense" amount="₹0" color="primary" />
+        <x-stat-card title="Today's Expense" amount="₹ {{ $todayExpense }}" color="primary" />
 
-        <x-stat-card title="This Month Expense" amount="₹0" color="success" />
+        <x-stat-card title="This Month Expense" amount="₹ {{ $thisMonthExpense }}" color="success" />
 
     </div>
 
@@ -27,27 +27,29 @@
 
                     <tbody>
 
-                        <tr>
+                        @foreach ($paymentModes as $key => $mode)
+                            <tr>
 
-                            <td>1</td>
+                                <td>{{ $key + 1 }}</td>
 
-                            <td>
-                                <a href="expense.php?payment=upi&month=1">
-                                    UPI
-                                </a>
-                            </td>
+                                <td>
+                                    <a href="#">
+                                        {{ $mode->payment_mode }}
+                                    </a>
+                                </td>
 
-                            <td>
-                                <span class="badge badge-primary px-2 py-1">
-                                    200
-                                </span>
-                            </td>
+                                <td>
+                                    <span class="badge badge-primary px-2 py-1">
+                                        {{ $mode->total_payment }}
+                                    </span>
+                                </td>
 
-                            <td>
-                                ₹ 200
-                            </td>
+                                <td>
+                                    ₹ {{ $mode->total_amount }}
+                                </td>
 
-                        </tr>
+                            </tr>
+                        @endforeach
 
                     </tbody>
 
@@ -77,27 +79,29 @@
 
                     <tbody>
 
-                        <tr>
+                        @foreach ($topCategories as $key => $category)
+                            <tr>
 
-                            <td>1</td>
+                                <td>{{ $key + 1 }}</td>
 
-                            <td>
-                                <a href="#">
-                                    UPI
-                                </a>
-                            </td>
+                                <td>
+                                    <a href="#">
+                                        {{ $category->name }}
+                                    </a>
+                                </td>
 
-                            <td>
-                                <span class="badge badge-primary px-2 py-1">
-                                    200
-                                </span>
-                            </td>
+                                <td>
+                                    <span class="badge badge-primary px-2 py-1">
+                                        {{ $category->used }}
+                                    </span>
+                                </td>
 
-                            <td>
-                                ₹ 200
-                            </td>
+                                <td>
+                                    ₹ {{ $category->total }}
+                                </td>
 
-                        </tr>
+                            </tr>
+                        @endforeach
 
                     </tbody>
 
@@ -133,7 +137,9 @@
                         @for ($i = 1; $i <= 12; $i++)
                             <tr>
                                 <td>{{ date('F', mktime(0, 0, 0, $i, 1)) }}</td>
-                                <td>₹ 2000</td>
+                                <td>
+                                    ₹ {{ $monthlyExpenses[$i]->total ?? 0 }}
+                                </td>
                             </tr>
                         @endfor
 

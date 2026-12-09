@@ -47,6 +47,13 @@
 
     </div>
 
+    @session('success')
+        <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 3000)" x-show="show" x-transition.opacity.duration.300ms
+            class="bg-success text-white px-4 py-3 fixed bottom-4 right-4 rounded-lg z-50 font-semibold shadow-lg">
+            {{ $value }}
+        </div>
+    @endsession
+
     <footer class="sticky-footer bg-white mt-5">
         <div class="container">
             <div class="copyright text-center">

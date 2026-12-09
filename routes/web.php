@@ -21,7 +21,7 @@ Route::get('/login', [SessionsController::class, 'create'])->name('login')->midd
 Route::post('/login', [SessionsController::class, 'store'])->middleware('guest');
 
 // Dashboard Page
-Route::get('/dashboard' , [DashboardController::class , 'dashboard'])->name('dashboard')->middleware('auth');
+Route::get('/dashboard' , [DashboardController ::class , 'index'])->name('dashboard')->middleware('auth');
 
 // Category Page
 Route::resource('category' , CategoriesController::class)->middleware('auth');

@@ -22,7 +22,7 @@ class Expense extends Model
 
     protected $casts = [
         'added_date' => 'date',
-        'amount' => 'decimal:2',
+        'amount' => 'decimal:2',    
     ];
 
     public function category()
