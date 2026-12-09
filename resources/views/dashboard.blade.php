@@ -33,7 +33,7 @@
                                 <td>{{ $key + 1 }}</td>
 
                                 <td>
-                                    <a href="#">
+                                    <a href="{{ route('expense.index', ['payment_mode' => $mode->payment_mode]) }}">
                                         {{ $mode->payment_mode }}
                                     </a>
                                 </td>
@@ -85,7 +85,7 @@
                                 <td>{{ $key + 1 }}</td>
 
                                 <td>
-                                    <a href="#">
+                                    <a href="{{ route('expense.index', ['category_id' => $category->id]) }}">
                                         {{ $category->name }}
                                     </a>
                                 </td>

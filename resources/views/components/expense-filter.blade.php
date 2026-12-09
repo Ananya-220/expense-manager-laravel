@@ -1,4 +1,4 @@
-@props(['categories'])
+    @props(['categories'])
 
 <div class="d-flex justify-content-end mb-3">
 

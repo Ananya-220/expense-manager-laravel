@@ -47,11 +47,12 @@ class DashboardController extends Controller
             ->whereYear('expenses.added_date', Carbon::now()->year)
             ->join('categories', 'expenses.category_id', '=', 'categories.id')
             ->select(
+                'categories.id',
                 'categories.name',
                 DB::raw('COUNT(expenses.id) as used'),
                 DB::raw('SUM(expenses.amount) as total')
             )
-            ->groupBy('categories.name')
+            ->groupBy('categories.id', 'categories.name')   
             ->orderByDesc('total')
             ->take(3)
             ->get();
@@ -80,6 +81,6 @@ class DashboardController extends Controller
 
         request()->session()->regenerateToken();
 
-        return redirect()->route('login')->with('success' , 'Logged Out Successfully!');
+        return redirect()->route('login')->with('success', 'Logged Out Successfully!');
     }
 }
