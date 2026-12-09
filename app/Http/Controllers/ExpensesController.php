@@ -128,12 +128,12 @@ class ExpensesController extends Controller
     public function update(Request $request, Expense $expense)
     {
         $request->validate([
-            'category_id' => 'required',
-            'exp_name' => 'required|string',
-            'amount' => 'required|numeric',
-            'payment_mode' => 'required',
-            'added_date' => 'required|date',
-            'bill_upload' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'category_id' => ['required'] ,
+            'exp_name' => ['required' , 'string'] ,
+            'amount' => ['required' , 'numeric'] ,
+            'payment_mode' => ['required'] ,
+            'added_date' => ['required' , 'date'] ,
+            'bill_upload' => ['nullable' , 'image' , 'mimes:jpg,jpeg,png' , 'max:2048']
         ]);
 
 

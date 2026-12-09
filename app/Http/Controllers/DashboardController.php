@@ -36,7 +36,7 @@ class DashboardController extends Controller
                 DB::raw('SUM(amount) as total_amount')
             )
             ->groupBy('payment_mode')
-            ->orderByDesc('total_payment')
+            ->orderByDesc('total_amount')
             ->take(3)
             ->get();
 
@@ -52,7 +52,7 @@ class DashboardController extends Controller
                 DB::raw('COUNT(expenses.id) as used'),
                 DB::raw('SUM(expenses.amount) as total')
             )
-            ->groupBy('categories.id', 'categories.name')   
+            ->groupBy('categories.id', 'categories.name')
             ->orderByDesc('total')
             ->take(3)
             ->get();
