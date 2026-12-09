@@ -63,9 +63,9 @@
                 </thead>
 
                 <tbody align="center">
-                    @forelse ($categories as $category)
+                    @forelse ($categories as $key => $category)
                         <tr>
-                            <td>{{ $category->id }}</td>
+                            <td>{{ $key + 1 }}</td>
                             <td>{{ $category->name }}</td>
                             <td>
                                 <x-badge :text="$category->status ? 'Active' : 'Inactive'" />
@@ -142,7 +142,7 @@
                             <div class="text-center">
 
                                 <h5>
-                                    Are you sure you want to delete 
+                                    Are you sure you want to delete
                                     <strong>{{ $category->name }}</strong>?
                                 </h5>
 

@@ -108,9 +108,9 @@
             </thead>
 
             <tbody align="center">
-                @forelse ($expenses as $expense)
+                @forelse ($expenses as $key => $expense)
                     <tr>
-                        <th scope="row">{{ $expense->id }}</th>
+                        <th scope="row">{{ $key + 1 }}</th>
                         <td>{{ $expense->added_date->format('d-m-Y') }}</td>
                         <td>{{ $expense->exp_name }}</td>
                         <td>{{ $expense->category->name }}</td>
