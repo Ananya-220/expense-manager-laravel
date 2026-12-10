@@ -15,7 +15,7 @@ class CategoriesController extends Controller
     {
         $user = Auth::user();
 
-        $categories = Category::where('user_id',$user->id)->get();
+        $categories = Category::forUser($user->id)->get();
 
         return view('category', compact('categories'));
     }

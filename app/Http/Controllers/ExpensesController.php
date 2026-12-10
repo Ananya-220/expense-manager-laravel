@@ -13,17 +13,18 @@ class ExpensesController extends Controller
     /**
      * Display all expenses
      */
+
     public function index(Request $request)
     {
-        $categories = Category::where('user_id', Auth::id())
-            ->where('status', 1)
+        $categories = Category::forUser(Auth::id())
+            ->active()
             ->get();
 
         $expenses = Expense::with('category')
-            ->where('user_id', Auth::id());
+            ->forUser(Auth::id());
 
         $totalExpense = Expense::where('user_id', Auth::id())
-            ->whereMonth('added_date', Carbon::now()->month)
+            ->inMonth(Carbon::now()->month, Carbon::now()->year)
             ->sum('amount');
 
         // Category Filter
@@ -37,14 +38,18 @@ class ExpensesController extends Controller
         }
 
         // Month Filter
-        if ($request->filled('month')) {
-            $expenses->whereMonth('added_date', $request->month);
+        $month = $request->input('month', now()->month);
+
+        if ($month !== 'all') {
+            $expenses->whereMonth('added_date', $month)
+                ->whereYear('added_date', now()->year);
         }
 
         $expenses = $expenses->get();
 
         return view('expense', compact('expenses', 'categories', 'totalExpense'));
     }
+
 
 
     /**
@@ -128,12 +133,12 @@ class ExpensesController extends Controller
     public function update(Request $request, Expense $expense)
     {
         $request->validate([
-            'category_id' => ['required'] ,
-            'exp_name' => ['required' , 'string'] ,
-            'amount' => ['required' , 'numeric'] ,
-            'payment_mode' => ['required'] ,
-            'added_date' => ['required' , 'date'] ,
-            'bill_upload' => ['nullable' , 'image' , 'mimes:jpg,jpeg,png' , 'max:2048']
+            'category_id' => ['required'],
+            'exp_name' => ['required', 'string'],
+            'amount' => ['required', 'numeric'],
+            'payment_mode' => ['required'],
+            'added_date' => ['required', 'date'],
+            'bill_upload' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048']
         ]);
 
 

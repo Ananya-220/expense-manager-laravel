@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Category extends Model
@@ -20,5 +21,17 @@ class Category extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    // To get only active categories
+    public function scopeActive(Builder $builder): Builder
+    {
+        return $builder->where('status' , 1);
+    }
+
+    // To get the categories belonging to a user
+    public function scopeForUser(Builder $builder , int $userId): Builder
+    {
+        return $builder->where('user_id' , $userId);
     }
 }
