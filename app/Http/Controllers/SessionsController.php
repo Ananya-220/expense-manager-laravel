@@ -60,9 +60,9 @@ class SessionsController extends Controller
         if ($request->action == 'password') {
 
             $request->validate([
-                'old_password' => 'required',
-                'new_password' => 'required|min:8',
-                'confirm_password' => 'required|same:new_password',
+                'old_password' => ['required'],
+                'new_password' => ['required' , 'min:8'] ,
+                'confirm_password' => ['required' , 'same:new_password']
             ]);
 
             /** @var \App\Models\User $user */
