@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Http\Requests\ProfileRequest;
+use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,12 +15,9 @@ class SessionsController extends Controller
         return view('auth.login');
     }
 
-    public function store(Request $request)
+    public function store(LoginRequest $request)
     {
-        $user = $request->validate([
-            'email' => ['required', 'string', 'email', 'max:255'],
-            'password' => ['required', 'string', 'max:255']
-        ]);
+        $user = $request->validated();
 
         if (!Auth::attempt($user)) {
             return back()
@@ -31,55 +30,44 @@ class SessionsController extends Controller
         return redirect()->route('dashboard')->with('success', 'Logged In Successfully !');
     }
 
-    public function update(Request $request)
+    public function update(ProfileRequest $request)
     {
-        // Profile Update
+        $validated = $request->validated();
+
 
         if ($request->action == 'update') {
-
-            $request->validate([
-                'name' => ['required'],
-                'email' => ['required' , 'email'],
-                'contact_no' => ['nullable']
-            ]);
 
             /** @var \App\Models\User $user */
             $user = Auth::user();
 
-            $user->name = $request->name;
-            $user->email = $request->email;
-            $user->contact_no = $request->contact_no;
+            $user->name = $validated['name'];
+            $user->email = $validated['email'];
+            $user->contact_no = $validated['contact_no'] ?? null;
 
             $user->save();
 
             return back()->with('success', 'Profile Updated Successfully!');
         }
 
-        // Password Reset
 
         if ($request->action == 'password') {
-
-            $request->validate([
-                'old_password' => ['required'],
-                'new_password' => ['required' , 'min:8'] ,
-                'confirm_password' => ['required' , 'same:new_password']
-            ]);
 
             /** @var \App\Models\User $user */
             $user = Auth::user();
 
-            // Check old password
-            if (!Hash::check($request->old_password, $user->password)) {
+
+            if (!Hash::check($validated['old_password'], $user->password)) {
 
                 return back()->withErrors([
                     'old_password' => 'Old password is incorrect!'
                 ]);
             }
 
-            // Update password
-            $user->password = Hash::make($request->new_password);
+
+            $user->password = Hash::make($validated['new_password']);
 
             $user->save();
+
 
             return back()->with('success', 'Password updated successfully.');
         }

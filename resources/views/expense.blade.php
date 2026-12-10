@@ -17,54 +17,89 @@
                 <div class="form-group row">
                     <div class="col-sm-6 mb-3 mb-sm-0">
                         <label for="exp_name">Name</label>
-                        <input type="text" class="form-control" name="exp_name" id="exp_name"
-                            placeholder="Expense Name">
+
+                        <input type="text" class="form-control @error('exp_name') is-invalid @enderror"
+                            name="exp_name" id="exp_name" value="{{ old('exp_name') }}" placeholder="Expense Name">
+
+                        @error('exp_name')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div class="col-sm-6">
                         <label for="amount">Amount</label>
-                        <input type="number" class="form-control" name="amount" id="amount"
-                            placeholder="Expense Amount">
+                        <input type="number" class="form-control @error('amount') is-invalid @enderror" name="amount"
+                            id="amount" value="{{ old('amount') }}" placeholder="Expense Amount">
+
+                        @error('amount')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
 
                     </div>
                 </div>
                 <div class="form-group row">
                     <div class="col-sm-6">
                         <label for="payment_mode">Select Payment Mode</label>
-                        <select class="form-select" id="payment_mode" name="payment_mode">
+                        <select class="form-select @error('payment_mode') is-invalid @enderror" id="payment_mode"
+                            name="payment_mode">
+
                             <option value="">Select Payment Mode</option>
-                            <option value="Cash">Cash</option>
-                            <option value="UPI">UPI</option>
-                            <option value="Card">Card</option>
+                            <option value="Cash" {{ old('payment_mode') == 'Cash' ? 'selected' : '' }}>Cash</option>
+                            <option value="UPI" {{ old('payment_mode') == 'UPI' ? 'selected' : '' }}>UPI</option>
+                            <option value="Card" {{ old('payment_mode') == 'Card' ? 'selected' : '' }}>Card</option>
                         </select>
+
+                        @error('payment_mode')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div class="col-sm-6 mb-3 mb-sm-0">
                         <label for="added_date">Date</label>
-                        <input type="date" class="form-control" name="added_date" id="added_date">
+                        <input type="date" class="form-control @error('added_date') is-invalid @enderror"
+                            name="added_date" id="added_date" value="{{ old('added_date') }}">
+
+                        @error('added_date')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="category_id">Select Category</label>
-                    <select class="form-select" id="category" name="category_id">
+                    <select class="form-select @error('category_id') is-invalid @enderror" id="category_id"
+                        name="category_id">
 
                         <option value="">Select Category</option>
 
                         @foreach ($categories as $category)
-                            <option value="{{ $category->id }}">
+                            <option value="{{ $category->id }}"
+                                {{ old('category_id') == $category->id ? 'selected' : '' }}>
                                 {{ $category->name }}
                             </option>
                         @endforeach
 
                     </select>
+
+                    @error('category_id')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
                 </div>
                 <div class="form-group">
                     <label for="details">Description</label>
-                    <textarea class="form-control" name="details" id="details" rows="6" placeholder="Description"></textarea>
+                    <textarea class="form-control @error('details') is-invalid @enderror" name="details" id="details" rows="6"
+                        placeholder="Description">{{ old('details') }}</textarea>
+
+                    @error('details')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
                 </div>
 
                 <div class="form-group">
                     <label for="bill_upload">Upload Bill</label>
-                    <input type="file" class="form-control" name="bill_upload" id="bill_upload"
-                        style="height: 38px;">
+                    <input type="file" class="form-control @error('bill_upload') is-invalid @enderror"
+                        name="bill_upload" id="bill_upload" style="height:38px;">
+
+                    @error('bill_upload')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
                 </div>
 
                 <div class="text-end">
@@ -343,5 +378,18 @@
         </table>
 
     </x-table-card>
+
+    @if ($errors->any())
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                let modal = document.getElementById('expenseModal');
+
+                if (modal) {
+                    let expenseModal = new bootstrap.Modal(modal);
+                    expenseModal.show();
+                }
+            });
+        </script>
+    @endif
 
 </x-layout>

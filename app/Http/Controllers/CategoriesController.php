@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
-use Illuminate\Http\Request;
+use App\Http\Requests\CategoryRequest;
 use Illuminate\Support\Facades\Auth;
 
 class CategoriesController extends Controller
@@ -31,12 +31,9 @@ class CategoriesController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CategoryRequest $request)
     {
-        $validated = $request->validate([
-            'name' => ['required' , 'string' , 'max:255'] ,
-            'status' => ['required' , 'boolean']
-        ]);
+        $validated = $request->validated();
 
         Category::create([
             'user_id' => Auth::id() ,
@@ -66,12 +63,9 @@ class CategoriesController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Category $category)
+    public function update(CategoryRequest $request, Category $category)
     {
-        $validated = $request->validate([
-            'name' => ['required' , 'string' , 'max:255'] ,
-            'status' => ['required' , 'boolean']
-        ]);
+        $validated = $request->validated();
 
         $category->update($validated);
 
