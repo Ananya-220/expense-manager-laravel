@@ -12685,3 +12685,17 @@ body.sidebar-toggled footer.sticky-footer {
 .close:hover{
     color:#4e73df;
 }
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #858796;
+    z-index: 10;
+}
+
+.toggle-password:hover {
+    color: #4e73df;
+}   

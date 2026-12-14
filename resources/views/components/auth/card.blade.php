@@ -10,6 +10,8 @@
 
     <link rel="stylesheet" href="{{ asset('css/fontawesome-free/css/all.min.css') }}">
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="{{ asset('css/jquery/hideBtn.js') }}"></script>
 
     <link rel="stylesheet" href="{{ asset('css/sb-admin-2.min.css') }}">
 
