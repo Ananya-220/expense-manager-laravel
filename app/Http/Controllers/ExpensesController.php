@@ -24,7 +24,7 @@ class ExpensesController extends Controller
         $expenses = Expense::with('category')
             ->forUser(Auth::id());
 
-        $totalExpense = Expense::where('user_id', Auth::id())
+        $totalExpense = Expense::forUser(Auth::id())
             ->inMonth(Carbon::now()->month, Carbon::now()->year)
             ->sum('amount');
 
@@ -75,7 +75,7 @@ class ExpensesController extends Controller
 
             $file = $request->file('bill_upload');
 
-            $filename = time() . '_' . $file->getClientOriginalName();
+            $filename = uniqid() . '_' . $file->getClientOriginalName();
 
             $file->move(public_path('bills'), $filename);
 
@@ -105,6 +105,8 @@ class ExpensesController extends Controller
      */
     public function show(Expense $expense)
     {
+        abort_if($expense->user_id !== Auth::id(), 403);
+
         $expense->load('category');
 
         return response()->json($expense);
@@ -126,6 +128,8 @@ class ExpensesController extends Controller
 
     public function update(ExpenseRequest $request, Expense $expense)
     {
+        abort_if($expense->user_id !== Auth::id(), 403);
+
         $validated = $request->validated();
 
         $billPath = $expense->bill_upload;
@@ -143,9 +147,14 @@ class ExpensesController extends Controller
         // Upload new bill
         if ($request->hasFile('bill_upload')) {
 
+            if ($expense->bill_upload && file_exists(public_path('bills/' . $expense->bill_upload))) {
+
+                unlink(public_path('bills/' . $expense->bill_upload));
+            }
+
             $file = $request->file('bill_upload');
 
-            $filename = time() . '_' . $file->getClientOriginalName();
+            $filename = uniqid() . '_' . $file->getClientOriginalName();
 
             $file->move(public_path('bills'), $filename);
 
@@ -172,6 +181,13 @@ class ExpensesController extends Controller
      */
     public function destroy(Expense $expense)
     {
+        abort_if($expense->user_id !== Auth::id(), 403);
+
+        if ($expense->bill_upload && file_exists(public_path('bills/' . $expense->bill_upload))) {
+
+            unlink(public_path('bills/' . $expense->bill_upload));
+        }
+
         $expense->delete();
 
         return redirect()

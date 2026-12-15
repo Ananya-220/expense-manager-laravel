@@ -49,6 +49,8 @@ class CategoriesController extends Controller
      */
     public function show(Category $category)
     {
+        abort_if($category->user_id !== Auth::id(), 403);
+
         return response()->json($category);
     }
 
@@ -65,6 +67,8 @@ class CategoriesController extends Controller
      */
     public function update(CategoryRequest $request, Category $category)
     {
+        abort_if($category->user_id !== Auth::id(), 403);
+
         $validated = $request->validated();
 
         $category->update($validated);
@@ -77,6 +81,8 @@ class CategoriesController extends Controller
      */
     public function destroy(Category $category)
     {
+        abort_if($category->user_id !== Auth::id(), 403);
+        
         $category->delete();
 
         return redirect()->route('category.index')->with('success' , 'Category Deleted Successfully!');
