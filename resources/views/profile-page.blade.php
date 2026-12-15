@@ -56,17 +56,17 @@
                         <input type="hidden" name="action" value="password">
 
                         <div class="mb-3">
-                            <x-form.input label="Old Password" type="password" class="form-control" name="old_password"
+                            <x-form.input page="profile"  label="Old Password" type="password" class="form-control" name="old_password"
                                 id="old_password" />
                         </div>
 
                         <div class="mb-3">
-                            <x-form.input label="New Password" type="password" class="form-control" name="new_password"
+                            <x-form.input page="profile" label="New Password" type="password" class="form-control" name="new_password"
                                 id="new_password" />
                         </div>
 
                         <div class="mb-3">
-                            <x-form.input label="Confirm Password" type="password" class="form-control"
+                            <x-form.input page="profile" label="Confirm Password" type="password" class="form-control"
                                 name="confirm_password" id="confirm_password" />
                         </div>
 

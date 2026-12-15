@@ -72,8 +72,8 @@
                             </td>
                             <td class="table-data align-top" align="center">
                                 <div class="d-grid gap-2 mx-auto d-md-block">
-                                    <x-button type="button" class="btn btn-success btn-sm" data-toggle="modal"
-                                        data-target="#editCategory{{ $category->id }}">
+                                    <x-button type="button" class="btn btn-success btn-sm editCategoryBtn"
+                                        data-id="{{ $category->id }}">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                             fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
                                             <path
@@ -81,9 +81,8 @@
                                         </svg>
                                     </x-button>
 
-
-                                    <x-button type="button" class="btn btn-danger btn-sm" data-toggle="modal"
-                                        data-target="#deleteCategory{{ $category->id }}">
+                                    <x-button type="button" class="btn btn-danger btn-sm deleteCategoryBtn"
+                                        data-id="{{ $category->id }}" data-name="{{ $category->name }}">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                             fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
                                             <path
@@ -94,86 +93,6 @@
                             </td>
                         </tr>
 
-                        <x-modal id="editCategory{{ $category->id }}" title="Edit Category">
-
-                            <form action="{{ route('category.update', $category) }}" method="POST">
-
-                                @csrf
-                                @method('PUT')
-
-                                <x-form.input label="Name" type="text" class="form-control" name="name"
-                                    id="categoryName{{ $category->id }}" value="{{ $category->name }}" />
-
-
-
-                                <label>Status</label>
-
-                                <select class="form-select" name="status">
-
-                                    <option value="1" {{ $category->status == 1 ? 'selected' : '' }}>
-                                        Active
-                                    </option>
-
-                                    <option value="0" {{ $category->status == 0 ? 'selected' : '' }}>
-                                        Inactive
-                                    </option>
-
-                                </select>
-
-
-
-                                <br>
-
-                                <div class="text-end">
-
-                                    <x-button type="submit" class="btn-sm">
-                                        Update Category
-                                    </x-button>
-
-                                </div>
-
-
-                            </form>
-
-                        </x-modal>
-
-                        <x-modal id="deleteCategory{{ $category->id }}" title="Delete Category">
-
-                            <div class="text-center">
-
-                                <h5>
-                                    Are you sure you want to delete
-                                    <strong>{{ $category->name }}</strong>?
-                                </h5>
-
-                                <br>
-
-                                <form action="{{ route('category.destroy', $category) }}" method="POST">
-
-                                    @csrf
-                                    @method('DELETE')
-
-
-                                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">
-
-                                        Cancel
-
-                                    </button>
-
-
-                                    <button type="submit" class="btn btn-danger btn-sm">
-
-                                        Delete
-
-                                    </button>
-
-
-                                </form>
-
-                            </div>
-
-                        </x-modal>
-
                     @empty
 
                         <tr>
@@ -181,14 +100,66 @@
                         </tr>
                     @endforelse
 
-
                 </tbody>
             </table>
+
+            <x-modal id="editCategoryModal" title="Edit Category">
+
+                <form id="editCategoryForm" method="POST">
+
+                    @csrf
+                    @method('PUT')
+
+                    <input type="hidden" id="edit_id" name="id">
+
+                    <x-form.input label="Name" name="name" id="edit_name" />
+
+                    <label>Status</label>
+                    <select id="edit_status" name="status" class="form-select">
+                        <option value="1">Active</option>
+                        <option value="0">Inactive</option>
+                    </select>
+
+                    <br>
+
+                    <div class="text-end">
+                        <x-button type="submit">
+                            Update
+                        </x-button>
+                    </div>
+                    
+                </form>
+            </x-modal>
+
+            <x-modal id="deleteCategoryModal" title="Delete Category">
+                <p>
+                    Are you sure you want to delete the category
+                    <strong id="deleteCategoryName"></strong>?
+                </p>
+
+                <form id="deleteCategoryForm" method="POST">
+
+                    @csrf
+                    @method('DELETE')
+
+                    <div class="text-end">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-danger">
+                            Delete
+                        </button>
+                    </div>
+                </form>
+
+            </x-modal>
+
         </div>
 
     </x-table-card>
 
     @push('scripts')
+        <script src="{{ asset('js/category.js') }}"></script>
         @if ($errors->any())
             <script>
                 $(document).ready(function() {

@@ -12,11 +12,11 @@
 
             @csrf
 
-            <x-form.input label="Name" name="name" placeholder="Enter your name" />
+            <x-form.input page="register" label="Name" name="name" placeholder="Enter your name" />
 
-            <x-form.input type="email" label="Email" name="email" placeholder="Enter your email" />
+            <x-form.input page="register" type="email" label="Email" name="email" placeholder="Enter your email" />
 
-            <x-form.input type="password" label="Password" name="password" placeholder="Enter your password" />
+            <x-form.input page="register" type="password" label="Password" name="password" placeholder="Enter your password" />
 
             <button class="btn btn-primary btn-user btn-block">
                 Register

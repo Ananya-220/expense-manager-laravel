@@ -155,75 +155,18 @@
                         <td>₹ {{ $expense->amount }}</td>
                         <td class="table-data align-top" align="center">
                             <div class="d-grid gap-2 mx-auto d-md-block">
-                                <button type="button" class="btn btn-primary btn-sm" data-toggle="modal"
-                                    data-target="#viewModal{{ $expense->id }}"><svg xmlns="http://www.w3.org/2000/svg"
-                                        width="16" height="16" fill="currentColor" class="bi bi-eye-fill"
-                                        viewBox="0 0 16 16">
+                                <x-button type="button" class="btn btn-indigo btn-sm viewExpenseBtn"
+                                    data-id="{{ $expense->id }}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                        fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
                                         <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0" />
                                         <path
                                             d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7" />
                                     </svg>
-                                </button>
+                                </x-button>
 
-                                <x-modal id="viewModal{{ $expense->id }}" title="Expense Details">
-
-                                    <table class="table table-borderless">
-                                        <tr>
-                                            <th width="40%">Expense Name</th>
-                                            <td>{{ $expense->exp_name }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Date</th>
-                                            <td>{{ $expense->added_date->format('d-m-Y') }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Category</th>
-                                            <td>{{ $expense->category->name }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Payment Mode</th>
-                                            <td>{{ $expense->payment_mode }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Amount</th>
-                                            <td>₹ {{ $expense->amount }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Description</th>
-                                            <td>{{ $expense->details }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Bill Uploaded</th>
-                                            <td>
-                                                @if ($expense->bill_upload)
-                                                    <a href="{{ asset('bills/' . $expense->bill_upload) }}"
-                                                        target="_blank">
-                                                        <img src="{{ asset('bills/' . $expense->bill_upload) }}"
-                                                            class="img-thumbnail" width="250">
-                                                    </a>
-                                                @else
-                                                    <span class="text-danger">
-                                                        No Bill Uploaded
-                                                    </span>
-                                                @endif
-                                            </td>
-                                        </tr>
-                                    </table>
-
-                                    <div class="text-end">
-
-                                        <x-button type="button" class="btn btn-danger" data-dismiss="modal">
-
-                                            Close
-
-                                        </x-button>
-
-                                    </div>
-
-                                </x-modal>
-
-                                <x-button type="button" class="btn btn-success btn-sm" data-toggle="modal"
-                                    data-target="#editExpense{{ $expense->id }}">
+                                <x-button type="button" class="btn btn-success btn-sm editExpenseBtn"
+                                    data-id="{{ $expense->id }}">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                         fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
                                         <path
@@ -231,8 +174,8 @@
                                     </svg>
                                 </x-button>
 
-                                <x-button type="button" class="btn btn-danger btn-sm" data-toggle="modal"
-                                    data-target="#deleteExpense{{ $expense->id }}">
+                                <x-button type="button" class="btn btn-danger btn-sm deleteExpenseBtn"
+                                    data-id="{{ $expense->id }}" data-name="{{ $expense->exp_name }}">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                         fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
                                         <path
@@ -243,128 +186,6 @@
                             </div>
                         </td>
                     </tr>
-
-                    <x-modal id="editExpense{{ $expense->id }}" title="Edit Expense">
-
-                        <form action="{{ route('expense.update', $expense->id) }}" method="POST"
-                            enctype="multipart/form-data">
-                            @csrf
-                            @method('PUT')
-
-                            <div class="form-group row">
-                                <div class="col-sm-6 mb-3 mb-sm-0">
-                                    <label for="edit_exp_name{{ $expense->id }}">Name</label>
-                                    <input type="text" class="form-control" name="exp_name"
-                                        id="edit_exp_name{{ $expense->id }}" value="{{ $expense->exp_name }}"
-                                        placeholder="Expense Name">
-                                </div>
-
-                                <div class="col-sm-6">
-                                    <label for="edit_amount{{ $expense->id }}">Amount</label>
-                                    <input type="number" class="form-control" name="amount"
-                                        id="edit_amount{{ $expense->id }}" value="{{ $expense->amount }}"
-                                        placeholder="Expense Amount">
-                                </div>
-                            </div>
-
-                            <div class="form-group row">
-                                <div class="col-sm-6">
-                                    <label for="edit_payment_mode{{ $expense->id }}">Select Payment Mode</label>
-                                    <select class="form-select" id="edit_payment_mode{{ $expense->id }}"
-                                        name="payment_mode">
-                                        <option value="">Select Payment Mode</option>
-                                        <option value="Cash"
-                                            {{ $expense->payment_mode == 'Cash' ? 'selected' : '' }}>Cash</option>
-                                        <option value="UPI"
-                                            {{ $expense->payment_mode == 'UPI' ? 'selected' : '' }}>UPI</option>
-                                        <option value="Card"
-                                            {{ $expense->payment_mode == 'Card' ? 'selected' : '' }}>Card</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-sm-6 mb-3 mb-sm-0">
-                                    <label for="edit_added_date{{ $expense->id }}">Date</label>
-                                    <input type="date" class="form-control" name="added_date"
-                                        id="edit_added_date{{ $expense->id }}"
-                                        value="{{ $expense->added_date->format('Y-m-d') }}">
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="edit_category_id{{ $expense->id }}">Select Category</label>
-                                <select class="form-select" id="edit_category_id{{ $expense->id }}"
-                                    name="category_id">
-                                    <option value="">Select Category</option>
-
-                                    @foreach ($categories as $category)
-                                        <option value="{{ $category->id }}"
-                                            {{ $expense->category_id == $category->id ? 'selected' : '' }}>
-                                            {{ $category->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="edit_details{{ $expense->id }}">Description</label>
-                                <textarea class="form-control" name="details" id="edit_details{{ $expense->id }}" rows="4">{{ $expense->details }}</textarea>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="edit_bill_upload{{ $expense->id }}">Upload Bill</label>
-                                <input type="file" class="form-control" name="bill_upload"
-                                    id="edit_bill_upload{{ $expense->id }}" style="height: 38px;">
-                            </div>
-
-                            @if ($expense->bill_upload)
-                                <div>
-                                    <p>Current bill:</p>
-
-                                    <img src="{{ asset('bills/' . $expense->bill_upload) }}" width="150">
-
-                                    <div class="form-check mt-2">
-                                        <input type="checkbox" name="remove_bill" value="1"
-                                            class="form-check-input">
-
-                                        <label class="form-check-label">
-                                            Remove current bill
-                                        </label>
-                                    </div>
-
-                                </div>
-                            @endif
-
-                            <div class="text-end">
-                                <x-button type="submit">
-                                    Update Expense
-                                </x-button>
-                            </div>
-                        </form>
-
-                    </x-modal>
-
-                    <x-modal id="deleteExpense{{ $expense->id }}" title="Delete Expense">
-
-                        <p>Are you sure you want to delete this expense?</p>
-
-                        <p><strong>{{ $expense->exp_name }}</strong> - ₹ {{ $expense->amount }}</p>
-
-                        <form action="{{ route('expense.destroy', $expense->id) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-
-                            <div class="d-flex justify-content-end gap-2">
-                                <x-button type="button" class="btn btn-secondary" data-dismiss="modal">
-                                    Cancel
-                                </x-button>
-
-                                <x-button type="submit" class="btn btn-danger">
-                                    Delete
-                                </x-button>
-                            </div>
-                        </form>
-
-                    </x-modal>
 
                 @empty
                     <tr>
@@ -377,19 +198,155 @@
 
         </table>
 
+        <x-modal id="viewExpenseModal" title="View Expense">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label><strong>Expense Name</strong></label>
+                    <p id="view_exp_name"></p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label><strong>Amount</strong></label>
+                    <p>₹ <span id="view_amount"></span></p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label><strong>Category</strong></label>
+                    <p id="view_category"></p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label><strong>Payment Mode</strong></label>
+                    <p id="view_payment_mode"></p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label><strong>Date</strong></label>
+                    <p id="view_added_date"></p>
+                </div>
+
+                <div class="col-6 mb-3">
+                    <label><strong>Description</strong></label>
+                    <p id="view_details"></p>
+                </div>
+
+                <div class="col-6">
+                    <label><strong>Bill</strong></label><br>
+
+                    <img id="view_bill" src="" alt="Bill" class="img-fluid rounded border"
+                        style="max-height:200px; display:none;">
+                    <p id="no_bill_msg" style="color: red; display: none;">No bill uploaded</p>
+                </div>
+
+            </div>
+
+        </x-modal>
+
+        <x-modal id="editExpenseModal" title="Edit Expense">
+
+            <form id="editExpenseForm" method="POST" enctype="multipart/form-data">
+
+                @csrf
+                @method('PUT')
+
+                <input type="hidden" id="edit_id">
+
+                <div class="form-group">
+                    <label>Expense Name</label>
+                    <input type="text" id="edit_exp_name" name="exp_name" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" step="0.01" id="edit_amount" name="amount" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+
+                    <select id="edit_category_id" name="category_id" class="form-select">
+
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}">
+                                {{ $category->name }}
+                            </option>
+                        @endforeach
+
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Payment Mode</label>
+                    <select id="edit_payment_mode" name="payment_mode" class="form-select">
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Card</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="edit_added_date" name="added_date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="edit_details" name="details" rows="5" class="form-control"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Current Bill</label><br>
+                    <img id="current_bill" src="" class="img-fluid rounded border mb-2"
+                        style="max-height:200px; display:none;">
+                </div>
+                <div class="form-group">
+                    <label>Upload New Bill</label>
+                    <input type="file" name="bill_upload" class="form-control" style="height:38px;">
+                </div>
+                <div class="form-check mb-3">
+                    <input type="checkbox" class="form-check-input" id="remove_bill" name="remove_bill"
+                        value="1">
+                    <label class="form-check-label" for="remove_bill">
+                        Remove Current Bill
+                    </label>
+                </div>
+                <div class="text-end">
+                    <x-button type="submit">
+                        Update Expense
+                    </x-button>
+                </div>
+            </form>
+        </x-modal>
+
+        <x-modal id="deleteExpenseModal" title="Delete Expense">
+
+            <p>
+                Are you sure you want to delete the expense
+                <strong id="deleteExpenseName"></strong>?
+            </p>
+
+            <form id="deleteExpenseForm" method="POST">
+
+                @csrf
+                @method('DELETE')
+
+                <div class="text-end">
+                    <x-button type="submit" class="btn btn-danger">
+                        Delete
+                    </x-button>
+                </div>
+            </form>
+        </x-modal>
+
     </x-table-card>
 
-    @if ($errors->any())
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                let modal = document.getElementById('expenseModal');
-
-                if (modal) {
-                    let expenseModal = new bootstrap.Modal(modal);
-                    expenseModal.show();
-                }
-            });
-        </script>
-    @endif
+    @push('scripts')
+        <script src="{{ asset('js/expense.js') }}"></script>
+        @if ($errors->any())
+            <script>
+                $(document).ready(function() {
+                    $('#expenseModal').modal('show');
+                });
+            </script>
+        @endif
+    @endpush
 
 </x-layout>

@@ -12,9 +12,9 @@
 
             @csrf
 
-            <x-form.input type="email" label="Email" name="email" placeholder="Enter your email" />
+            <x-form.input page="login" type="email" label="Email" name="email" placeholder="Enter your email" />
 
-            <x-form.input type="password" label="Password" name="password" placeholder="Enter your password" />
+            <x-form.input page="login" type="password" label="Password" name="password" placeholder="Enter your password" />
 
             <button class="btn btn-primary btn-user btn-block">
                 Login

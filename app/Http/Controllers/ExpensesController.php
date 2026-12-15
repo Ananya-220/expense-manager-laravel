@@ -103,9 +103,11 @@ class ExpensesController extends Controller
     /**
      * Display single expense
      */
-    public function show()
+    public function show(Expense $expense)
     {
-        //
+        $expense->load('category');
+
+        return response()->json($expense);
     }
 
 
@@ -164,7 +166,7 @@ class ExpensesController extends Controller
             ->route('expense.index')
             ->with('success', 'Expense updated successfully');
     }
-    
+
     /**
      * Delete expense
      */

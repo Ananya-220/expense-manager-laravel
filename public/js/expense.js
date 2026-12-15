@@ -1,61 +1,123 @@
-let submit = document.getElementById("addExpense");
-submit.addEventListener("click", (e) => {
+// console.log("Expense JS Loaded");
+$(document).ready(function () {
 
-    let name = document.getElementById("expenseName").value;
-    let amount = document.getElementById("amount").value;
-    let payment = document.getElementById("payment").value;
-    let category = document.getElementById("category").value;
-    let validation = true;
+    // VIEW EXPENSE
+    $('.viewExpenseBtn').click(function () {
 
-    // Name Validation
-    if (name == "") {
-        document.getElementById("nameErr").innerText = "Expense Name is required !";
-        validation = false;
-    }
-    else if (name.length < 4) {
-        document.getElementById("nameErr").innerText = "Expense Name must contain atleast 4 characters !";
-        validation = false;
-    }
-    else {
-        document.getElementById("nameErr").innerText = "";
-    }
+        // console.log("View clicked");
 
-    // Amount Validation
-    if (amount == "") {
-        document.getElementById("amountErr").innerText = "Amount is required !";
-        validation = false;
-    }
-    else if (amount <= 0) {
-        document.getElementById("amountErr").innerText = "Amount must be greator than zero !";
-        validation = false;
-    }
-    else {
-        document.getElementById("amountErr").innerText = "";
-    }
+        let id = $(this).data('id');
 
-    // Payment Validation
-    if (payment == "") {
-        document.getElementById("paymentErr").innerText = "Payment Method is required !";
-        validation = false;
-    }
-    else {
-        document.getElementById("paymentErr").innerText = "";
-    }
+        $.ajax({
+            url: '/expense/' + id,
+            type: 'GET',
+            success: function (response) {
 
-    // Category Validation
-    if (category == "") {
-        document.getElementById("categoryErr").innerText = "Category is required !";
-        validation = false;
-    }
-    else {
-        document.getElementById("categoryErr").innerText = "";
-    }
+                // console.log(response);
+                // console.log(response.category);
 
-    if (validation == false) {
-        e.preventDefault();
-    }
+                $('#view_exp_name').text(response.exp_name);
 
-    if (validation) {
-        console.log("Form submitted Successfully !");
-    }
+                let date = new Date(response.added_date);
+                let day = String(date.getDate()).padStart(2, '0');
+                let month = String(date.getMonth() + 1).padStart(2, '0');
+                let year = date.getFullYear();
+                let formattedDate = `${day}-${month}-${year}`;
+                $('#view_added_date').text(formattedDate);
+
+                $('#view_category').text(response.category.name);
+                $('#view_payment_mode').text(response.payment_mode);
+                $('#view_amount').text(response.amount);
+                $('#view_details').text(response.details);
+
+                if (response.bill_upload) {
+                    $('#view_bill').attr('src', '/bills/' + response.bill_upload).show();
+                    $('#no_bill_msg').hide();
+                }
+                else {
+                    $('#view_bill').hide();
+                    $('#no_bill_msg').show();
+                }
+
+                $('#viewExpenseModal').modal('show');
+            },
+
+            error: function (xhr, status, error) {
+
+                console.log("View Expense Error");
+                console.log("Status:", status);
+                console.log("Error:", error);
+                console.log(xhr.responseText);
+
+            }
+        });
+
+    });
+
+
+    // EDIT EXPENSE
+    $('.editExpenseBtn').click(function () {
+
+        let id = $(this).data('id');
+
+        $.ajax({
+            url: '/expense/' + id,
+            type: 'GET',
+            success: function (response) {
+
+                $('#edit_id').val(response.id);
+                $('#edit_category_id').val(response.category_id);
+                $('#edit_exp_name').val(response.exp_name);
+                $('#edit_amount').val(response.amount);
+                $('#edit_payment_mode').val(response.payment_mode);
+                $('#edit_details').val(response.details);
+                $('#edit_added_date').val(response.added_date.substring(0, 10));
+
+                $('#editExpenseForm')
+                    .attr('action', '/expense/' + response.id);
+
+                if (response.bill_upload) {
+
+                    $('#current_bill')
+                        .attr('src', '/bills/' + response.bill_upload)
+                        .show();
+
+                } else {
+
+                    $('#current_bill').hide();
+
+                }
+
+                $('#editExpenseModal').modal('show');
+            },
+
+            error: function (xhr, status, error) {
+
+                console.log("Edit Expense Error");
+                console.log("Status:", status);
+                console.log("Error:", error);
+                console.log(xhr.responseText);
+
+            }
+
+        });
+
+    });
+
+
+    // DELETE EXPENSE
+    $('.deleteExpenseBtn').click(function () {
+
+        let id = $(this).data('id');
+        let name = $(this).data('name');
+
+        $('#deleteExpenseName').text(name);
+
+        $('#deleteExpenseForm')
+            .attr('action', '/expense/' + id);
+
+        $('#deleteExpenseModal').modal('show');
+
+    });
+
 });
