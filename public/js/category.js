@@ -1,7 +1,7 @@
 $(document).ready(function () {
-
+    
     // EDIT CATEGORY
-    $('.editCategoryBtn').click(function () {
+    $(document).on('click', '.editCategoryBtn', function () {
 
         let id = $(this).data('id');
 
@@ -35,7 +35,7 @@ $(document).ready(function () {
 
 
     // DELETE CATEGORY
-    $('.deleteCategoryBtn').click(function () {
+    $(document).on('click', '.deleteCategoryBtn', function () {
 
         let id = $(this).data('id');
         let name = $(this).data('name');
