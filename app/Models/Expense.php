@@ -66,4 +66,9 @@ class Expense extends Model
     {
         return $builder->where('expenses.payment_mode' , $mode);
     }
+
+    public function getBadgeAttribute(): string
+    {
+        return '<span class="badge rounded-pill p-2 text-bg-primary">Inactive</span>';
+    }
 }

@@ -1,8 +1,23 @@
 // console.log("Expense JS Loaded");
 $(document).ready(function () {
 
+    // FILTER EXPENSE
+    $(document).on('change',
+        '#category_filter, #payment_filter, #month_filter',
+        function () {
+
+            $('#expenseTable').DataTable().ajax.reload();
+
+        });
+
+    $('#applyExpenseFilter').click(function () {
+
+        $('#expenseTable').DataTable().ajax.reload();
+
+    });
+
     // VIEW EXPENSE
-    $('.viewExpenseBtn').click(function () {
+    $(document).on('click', '.viewExpenseBtn', function () {
 
         // console.log("View clicked");
 
@@ -56,7 +71,7 @@ $(document).ready(function () {
 
 
     // EDIT EXPENSE
-    $('.editExpenseBtn').click(function () {
+    $(document).on('click', '.editExpenseBtn', function () {
 
         let id = $(this).data('id');
 
@@ -106,7 +121,7 @@ $(document).ready(function () {
 
 
     // DELETE EXPENSE
-    $('.deleteExpenseBtn').click(function () {
+    $(document).on('click', '.deleteExpenseBtn', function () {
 
         let id = $(this).data('id');
         let name = $(this).data('name');

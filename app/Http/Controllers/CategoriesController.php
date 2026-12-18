@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\DataTables\CategoryDataTable;
 use App\Models\Category;
 use App\Http\Requests\CategoryRequest;
 use Illuminate\Support\Facades\Auth;
@@ -11,13 +12,9 @@ class CategoriesController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(CategoryDataTable $dataTable)
     {
-        $user = Auth::user();
-
-        $categories = Category::forUser($user->id)->get();
-
-        return view('category', compact('categories'));
+        return $dataTable->render('category');
     }
 
     /**
@@ -36,12 +33,12 @@ class CategoriesController extends Controller
         $validated = $request->validated();
 
         Category::create([
-            'user_id' => Auth::id() ,
-            'name' => $validated['name'] ,
+            'user_id' => Auth::id(),
+            'name' => $validated['name'],
             'status' => $validated['status']
         ]);
 
-        return redirect()->route('category.index')->with('success' , 'Category Created Successfully');
+        return redirect()->route('category.index')->with('success', 'Category Created Successfully');
     }
 
     /**
@@ -73,7 +70,7 @@ class CategoriesController extends Controller
 
         $category->update($validated);
 
-        return redirect()->route('category.index')->with('success' , 'Category Updated Successfully!');
+        return redirect()->route('category.index')->with('success', 'Category Updated Successfully!');
     }
 
     /**
@@ -82,9 +79,9 @@ class CategoriesController extends Controller
     public function destroy(Category $category)
     {
         abort_if($category->user_id !== Auth::id(), 403);
-        
+
         $category->delete();
 
-        return redirect()->route('category.index')->with('success' , 'Category Deleted Successfully!');
+        return redirect()->route('category.index')->with('success', 'Category Deleted Successfully!');
     }
 }

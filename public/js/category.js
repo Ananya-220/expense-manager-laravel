@@ -1,5 +1,5 @@
 $(document).ready(function () {
-    
+
     // EDIT CATEGORY
     $(document).on('click', '.editCategoryBtn', function () {
 
@@ -10,8 +10,6 @@ $(document).ready(function () {
             type: 'GET',
             success: function (response) {
 
-                // console.log(response);
-
                 $('#edit_id').val(response.id);
                 $('#edit_name').val(response.name);
                 $('#edit_status').val(response.status);
@@ -20,19 +18,16 @@ $(document).ready(function () {
                     .attr('action', '/category/' + response.id);
 
                 $('#editCategoryModal').modal('show');
-            } ,
+            },
             error: function (xhr, status, error) {
 
                 console.log("Edit Category Error");
-                console.log("Status:", status);
-                console.log("Error:", error);
                 console.log(xhr.responseText);
 
             }
         });
 
     });
-
 
     // DELETE CATEGORY
     $(document).on('click', '.deleteCategoryBtn', function () {

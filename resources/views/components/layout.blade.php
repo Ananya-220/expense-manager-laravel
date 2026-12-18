@@ -19,12 +19,11 @@
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
 
     <!-- SB Admin -->
     <link rel="stylesheet" href="{{ asset('css/sb-admin-2.min.css') }}">
-
-    <!-- Datatable -->
-    <link rel="stylesheet" href="{{ asset('css/datatables/dataTables.bootstrap4.min.css') }}">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -63,16 +62,18 @@
     </footer>
 
     <script src="{{ asset('css/jquery/jquery.min.js') }}"></script>
+
     <script src="{{ asset('css/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('css/jquery-easing/jquery.easing.min.js') }}"></script>
-    <script src="{{ asset('js/sb-admin-2.min.js') }}"></script>
 
     <script src="{{ asset('css/datatables/jquery.dataTables.min.js') }}"></script>
+
     <script src="{{ asset('css/datatables/dataTables.bootstrap4.min.js') }}"></script>
 
-    <script src="{{ asset('js/demo/datatables-demo.js') }}"></script>
+    <script src="{{ asset('js/sb-admin-2.min.js') }}"></script>
 
-    <script src="{{ asset('js/demo/datatables-demo.js') }}"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
 
     @stack('scripts')
 

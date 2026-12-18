@@ -2,9 +2,9 @@
 
     <div class="d-flex justify-content-end mb-3">
 
-        <form action="{{ route('expense.index') }}" method="GET" class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2">
 
-            <select class="form-select" name="category_id" style="width:160px;">
+            <select class="form-select" name="category_id" id="category_filter" style="width:160px;">
                 <option value="">All Categories</option>
 
                 @foreach ($categories as $category)
@@ -14,7 +14,7 @@
                 @endforeach
             </select>
 
-            <select name="payment_mode" class="form-select" style="width:190px;">
+            <select name="payment_mode" id="payment_filter" class="form-select" style="width:190px;">
                 <option value="">All Payment Modes</option>
 
                 <option value="Cash" {{ request('payment_mode') == 'Cash' ? 'selected' : '' }}>
@@ -32,7 +32,7 @@
             </select>
 
 
-            <select name="month" class="form-select" style="width:150px;">
+            <select name="month" id="month_filter" class="form-select" style="width:150px;">
 
                 <option value="all" {{ request('month') == 'all' ? 'selected' : '' }}>
                     All Months
@@ -47,7 +47,7 @@
             </select>
 
 
-            <x-button type="submit">
+            <x-button type="button" id="applyExpenseFilter">
                 Apply Filter
             </x-button>
 
@@ -55,6 +55,6 @@
                 Reset
             </a>
 
-        </form>
+        </div>
 
     </div>

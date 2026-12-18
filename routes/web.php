@@ -24,6 +24,7 @@ Route::post('/login', [SessionsController::class, 'store'])->middleware('guest')
 Route::get('/dashboard' , [DashboardController ::class , 'index'])->name('dashboard')->middleware('auth');
 
 // Category Page
+Route::get('/category/data', [CategoriesController::class, 'getCategories'])->name('category.data')->middleware('auth');
 Route::resource('category' , CategoriesController::class)->middleware('auth');
 
 // Expense Page

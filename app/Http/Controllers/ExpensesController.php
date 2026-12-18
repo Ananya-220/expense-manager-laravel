@@ -4,10 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Expense;
 use App\Models\Category;
-use Illuminate\Http\Request;
+use App\DataTables\ExpenseDataTable;
 use App\Http\Requests\ExpenseRequest;
 use Illuminate\Support\Facades\Auth;
-use Carbon\Carbon;
 
 class ExpensesController extends Controller
 {
@@ -15,40 +14,20 @@ class ExpensesController extends Controller
      * Display all expenses
      */
 
-    public function index(Request $request)
+    public function index(ExpenseDataTable $dataTable)
     {
         $categories = Category::forUser(Auth::id())
             ->active()
             ->get();
 
-        $expenses = Expense::with('category')
-            ->forUser(Auth::id());
-
         $totalExpense = Expense::forUser(Auth::id())
-            ->inMonth(Carbon::now()->month, Carbon::now()->year)
+            ->inMonth(now()->month, now()->year)
             ->sum('amount');
 
-        // Category Filter
-        if ($request->filled('category_id')) {
-            $expenses->where('category_id', $request->category_id);
-        }
-
-        // Payment Filter
-        if ($request->filled('payment_mode')) {
-            $expenses->where('payment_mode', $request->payment_mode);
-        }
-
-        // Month Filter
-        $month = $request->input('month', now()->month);
-
-        if ($month !== 'all') {
-            $expenses->whereMonth('added_date', $month)
-                ->whereYear('added_date', now()->year);
-        }
-
-        $expenses = $expenses->get();
-
-        return view('expense', compact('expenses', 'categories', 'totalExpense'));
+        return $dataTable->render('expense', compact(
+            'categories',
+            'totalExpense'
+        ));
     }
 
 
